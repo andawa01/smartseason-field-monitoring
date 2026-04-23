@@ -5,12 +5,14 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AgentDashboard from "./pages/AgentDashboard";
 import FieldUpdate from "./pages/FieldUpdate";
 import CreateField from "./pages/CreateField";
+import Register from "./components/Register";
 
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/agent" element={<AgentDashboard />} />
         <Route path="/update/:id" element={<FieldUpdate />} />

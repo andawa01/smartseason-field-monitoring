@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import API from "../api/api.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom"; // Added Link
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -9,7 +9,6 @@ const Login = () => {
 
   const navigate = useNavigate();
 
-  // Handle generic input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -26,21 +25,29 @@ const Login = () => {
 
       if (res.data.success) {
         const { token, role } = res.data;
-
         localStorage.setItem("token", token);
         localStorage.setItem("role", role);
 
-        // Clean navigation logic
         const redirectPath = role === "admin" ? "/admin" : "/agent";
         navigate(redirectPath);
       } else {
         setError(res.data.message || "Invalid credentials. Please try again.");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Something went wrong. Check your connection.",
-      );
+      const serverMessage = err.response?.data?.message || "";
+
+      // If the backend specifically says the user doesn't exist
+      if (
+        serverMessage.toLowerCase().includes("not found") ||
+        serverMessage.toLowerCase().includes("exist")
+      ) {
+        setError("Account not found. Please register below.");
+      } else {
+        setError(
+          serverMessage || "Something went wrong. Check your connection.",
+        );
+      }
+
       console.error("Login Error:", err);
     } finally {
       setIsLoading(false);
@@ -58,7 +65,6 @@ const Login = () => {
             <p className="text-gray-500 mt-2">Welcome back! Please login.</p>
           </header>
 
-          {/* Error Message Display */}
           {error && (
             <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-100 animate-pulse">
               {error}
@@ -98,6 +104,17 @@ const Login = () => {
           >
             {isLoading ? "Signing in..." : "Login"}
           </button>
+
+          {/* New Navigation Link to Register */}
+          <p className="text-center text-sm text-gray-600 mt-4">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="text-blue-600 font-bold hover:underline"
+            >
+              Register here
+            </Link>
+          </p>
         </form>
       </div>
     </div>
