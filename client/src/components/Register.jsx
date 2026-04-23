@@ -34,7 +34,7 @@ const Register = () => {
       if (res.data.success) {
         setSuccess("Registration successful! Redirecting to login...");
         setTimeout(() => {
-          navigate("/login");
+          navigate("/");
         }, 2000);
       } else {
         setError(res.data.message || "Registration failed.");

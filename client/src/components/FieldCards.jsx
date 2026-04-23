@@ -1,7 +1,7 @@
 import React from "react";
 
 // Pass "field" and "onAction" as props
-const FieldCard = ({ field, onAction, actionLabel = "View Details" }) => {
+const FieldCards = ({ field, onAction, actionLabel = "View Details" }) => {
   // Helper to get status colors dynamically
   const getStatusColor = (status) => {
     switch (status) {
@@ -51,4 +51,4 @@ const FieldCard = ({ field, onAction, actionLabel = "View Details" }) => {
   );
 };
 
-export default FieldCard;
+export default FieldCards;

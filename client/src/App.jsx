@@ -6,6 +6,7 @@ import AgentDashboard from "./pages/AgentDashboard";
 import FieldUpdate from "./pages/FieldUpdate";
 import CreateField from "./pages/CreateField";
 import Register from "./components/Register";
+import FieldCards from "./components/FieldCards";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/agent" element={<AgentDashboard />} />
         <Route path="/update/:id" element={<FieldUpdate />} />
         <Route path="/create-field" element={<CreateField />} />
+        <Route path="/field-card" element={<FieldCards />} />
       </Routes>
     </BrowserRouter>
   );
