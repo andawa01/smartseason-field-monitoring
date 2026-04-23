@@ -262,6 +262,8 @@ password: 123123123
 
 ## Live Demo
 
+https://smartseason-field-monitoring-inky.vercel.app/
+
 ---
 
 ## Submission
