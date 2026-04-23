@@ -1,0 +1,23 @@
+import React from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import AdminDashboard from "./pages/AdminDashboard";
+import AgentDashboard from "./pages/AgentDashboard";
+import FieldUpdate from "./pages/FieldUpdate";
+import CreateField from "./pages/CreateField";
+
+const App = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/agent" element={<AgentDashboard />} />
+        <Route path="/update/:id" element={<FieldUpdate />} />
+        <Route path="/create-field" element={<CreateField />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
+
+export default App;
